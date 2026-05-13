@@ -1,0 +1,376 @@
+/* TIS System - Main Style for User Interface 
+   Path: fe/user/css/style.css
+*/
+
+:root {
+    --primary-red: #D71920;
+    --dark-red: #b0141a;
+    --light-gray: #f0f2f5;
+    --border-color: #e4e6eb;
+}
+
+.user-page-main {
+    padding-top: 96px;
+}
+
+/* ========================================================
+   1. LAYOUT & NAVBAR FIXES
+   ======================================================== */
+.user-navbar { 
+    background-color: #fff; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    padding: 15px 0; 
+}
+
+/* Fix lỗi logo bị đè: Ẩn đoạn text thừa "TIS LOGO" cạnh hình ảnh */
+.navbar-brand {
+    font-size: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+/* Đồng bộ màu đỏ cho các nút quan trọng trên Header */
+.navbar .btn-primary, .bg-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+}
+
+/* Giữ khoảng cách cho cụm icon bên phải (Giỏ hàng, User) */
+.nav-right-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ========================================================
+   2. PRODUCT CARDS (Giao diện sản phẩm)
+   ======================================================== */
+.product-card { 
+    border: none; 
+    border-radius: 12px; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    overflow: hidden; 
+    height: 100%;
+}
+
+.product-card:hover { 
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.product-img-wrapper { 
+    height: 200px; 
+    overflow: hidden; 
+    background: #f8f9fa; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.product-img-wrapper img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.price-tag { 
+    color: var(--primary-red); 
+    font-weight: bold; 
+    font-size: 1.2rem; 
+}
+
+/* ========================================================
+   3. USER PROFILE
+   ======================================================== */
+.profile-hero {
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #D71920 0%, #8f1116 100%);
+    box-shadow: 0 10px 28px rgba(215,25,32,0.18);
+}
+
+.profile-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--primary-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    border: 3px solid rgba(255,255,255,0.45);
+    flex-shrink: 0;
+}
+
+.profile-stat,
+.profile-panel {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.profile-stat {
+    min-height: 108px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.profile-panel {
+    padding: 24px;
+}
+
+.profile-info-list {
+    display: grid;
+    gap: 14px;
+}
+
+.profile-info-list > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.profile-info-list > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.profile-info-list span {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.profile-info-list strong {
+    text-align: right;
+    color: #212529;
+    word-break: break-word;
+}
+
+/* ========================================================
+   4. PAYMENT
+   ======================================================== */
+.payment-panel {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    padding: 24px;
+}
+
+.payment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    border: 1px solid;
+}
+
+.payment-status.waiting {
+    color: #b45309;
+    background: #fff7ed;
+    border-color: #fdba74;
+}
+
+.payment-status.paid {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+}
+
+.payment-status.expired {
+    color: #6b7280;
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.qr-box {
+    width: 286px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.qr-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.qr-box-muted {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.payment-ref {
+    margin-top: 4px;
+    font-weight: 800;
+    color: var(--primary-red);
+    word-break: break-word;
+}
+
+.countdown-box {
+    padding: 14px;
+    border: 1px dashed #f59e0b;
+    border-radius: 8px;
+    background: #fffbeb;
+}
+
+.countdown-time {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 900;
+    color: #b45309;
+}
+
+.bill-box,
+.payment-items {
+    border: 1px solid #eef0f3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bill-row,
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.bill-row:last-child,
+.payment-item:last-child {
+    border-bottom: 0;
+}
+
+.bill-row span {
+    color: #6b7280;
+}
+
+/* ========================================================
+   5. CHAT WIDGET - GIAO DIỆN ĐỎ TRẮNG (MODERN)
+   ======================================================== */
+
+/* Khung cửa sổ chat */
+#chat-widget-window {
+    box-shadow: 0 5px 30px rgba(0,0,0,0.2) !important;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Header của Widget */
+#chat-widget-window .card-header {
+    background-color: var(--primary-red) !important;
+    color: white !important;
+    padding: 15px;
+    border: none;
+}
+
+/* Vùng hiển thị tin nhắn */
+#chat-widget-messages {
+    background-color: #fcfcfc;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Bong bóng chat của KHÁCH HÀNG (Bạn) */
+.widget-bubble-me {
+    background-color: var(--primary-red);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 0.95rem;
+    max-width: 85%;
+    box-shadow: 0 2px 5px rgba(215, 25, 32, 0.2);
+    align-self: flex-end;
+}
+
+/* Bong bóng chat của NHÂN VIÊN (Staff) */
+.widget-bubble-staff {
+    background-color: var(--light-gray);
+    color: #1c1e21;
+    padding: 10px 14px;
+    border-radius: 18px 18px 18px 4px;
+    font-size: 0.95rem;
+    max-width: 85%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    align-self: flex-start;
+}
+
+/* Input gửi tin nhắn */
+.chat-widget-input-area {
+    padding: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-widget-input-area input:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.15);
+}
+
+/* Avatar nhân viên */
+.widget-avatar img {
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: white;
+}
+
+/* Hiệu ứng mượt mà khi tin nhắn xuất hiện */
+.animate-fade-in {
+    animation: widgetMsgFade 0.3s ease-out forwards;
+}
+
+@keyframes widgetMsgFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive: Ẩn bớt thành phần trên mobile để tránh đè layout */
+@media (max-width: 768px) {
+    .navbar-text-hide {
+        display: none !important;
+    }
+    #chat-widget-window {
+        width: 90% !important;
+        right: 5% !important;
+        bottom: 80px !important;
+    }
+}
